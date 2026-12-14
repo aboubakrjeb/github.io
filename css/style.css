@@ -115,8 +115,8 @@
 }
 
 /* Dark theme, only when the visitor picks it with the toggle (the site opens light):
-   deep Moroccan green with cream text and gold accents. Buttons stay brand red,
-   and the Werkwijze and contact bands keep their reds. */
+   deep Moroccan green with cream text and gold accents. Buttons stay brand red;
+   the Werkwijze and contact bands are green too. */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #0D3B30;
@@ -148,6 +148,44 @@
 
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 2px 8px rgba(0, 0, 0, .25);
   --shadow-lg: 0 2px 6px rgba(0, 0, 0, .3), 0 18px 40px rgba(0, 0, 0, .45);
+}
+
+/* Red theme, the third step of the toggle: deep brand red with cream text and gold
+   accents. Red buttons would disappear here, so they turn gold. The Werkwijze and
+   contact bands are red too (dark red and brand red). */
+:root[data-theme="red"] {
+  color-scheme: dark;
+  --bg: #640B14;
+  --bg-alt: #6E0F19;
+  --surface: #7A1420;
+  --text: #FAF7F0;
+  --muted: #F0CFCB;
+  --border: #922634;
+  --border-strong: #A93A48;
+  --accent: var(--gold);
+  --accent-hover: #F7D480;
+  --on-accent: #640B14;
+  --accent-soft: rgba(242, 196, 90, .16);
+  --icon-bg: var(--accent-soft);
+  --link: var(--gold);
+  --eyebrow: var(--gold);
+  --icon-fg: var(--gold);
+  --check: var(--gold);
+  --header-bg: rgba(100, 11, 20, .9);
+  --slider: var(--gold);
+  --badge-bg: var(--gold);
+  --badge-fg: #640B14;
+  --browser-dot: #A93A48;
+  --wordmark: var(--cream);
+  --wordmark-sub: var(--gold);
+
+  --star-outer: var(--cream);
+  --star-inner: var(--green);
+  --star-line: var(--gold);
+  --star-line-opacity: .9;
+
+  --shadow: 0 1px 2px rgba(40, 0, 4, .3), 0 2px 8px rgba(40, 0, 4, .25);
+  --shadow-lg: 0 2px 6px rgba(40, 0, 4, .3), 0 18px 40px rgba(40, 0, 4, .45);
 }
 
 /* ---------- Base ---------- */
@@ -459,6 +497,10 @@ ol {
   color: var(--link);
 }
 
+.nav-whatsapp {
+  color: var(--check);
+}
+
 .nav-phone-label {
   position: absolute;
   width: 1px;
@@ -722,13 +764,14 @@ section {
   font-size: 1.15rem;
 }
 
-/* Green band (Werkwijze). The dark theme is already green, so there it turns dark red. */
+/* Green band (Werkwijze). Green in the light and green themes; in the red theme it turns
+   dark red, so that theme stays all red. */
 .band-green {
   background: var(--green);
   color: #FFFFFF;
 }
 
-:root[data-theme="dark"] .band-green {
+:root[data-theme="red"] .band-green {
   background: var(--red-dark);
 }
 
@@ -745,10 +788,15 @@ section {
   color: rgba(255, 255, 255, .8);
 }
 
-/* Brand red band (Contact), the same in both themes */
+/* Brand red band (Contact). Red in the light and red themes; in the green theme it turns
+   green, so that theme stays all green. */
 .band-red {
   background: var(--red);
   color: #FFFFFF;
+}
+
+:root[data-theme="dark"] .band-red {
+  background: var(--green);
 }
 
 .band-red h2 {
@@ -931,7 +979,42 @@ section {
   position: absolute;
   bottom: 0;
   inset-inline-start: 0;
-  width: 58%;
+  width: 52%;
+}
+
+/* The mobile version of the main project, overlapping the big window */
+.phone {
+  position: absolute;
+  bottom: -4%;
+  inset-inline-end: 3%;
+  z-index: 1;
+  width: 23%;
+  padding: .3rem;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 1.4rem;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Notch */
+.phone::before {
+  content: "";
+  position: absolute;
+  top: .65rem;
+  left: 50%;
+  width: 26%;
+  height: .32rem;
+  border-radius: 1rem;
+  background: var(--browser-dot);
+  transform: translateX(-50%);
+}
+
+.phone img {
+  width: 100%;
+  aspect-ratio: 300 / 649;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 1.1rem;
 }
 
 @media (min-width: 960px) {
@@ -1050,8 +1133,8 @@ section {
   font-weight: 800;
 }
 
-/* On the dark red band of the dark theme a red circle would disappear */
-:root[data-theme="dark"] .step-number {
+/* On the dark red Werkwijze band of the red theme a red circle would disappear */
+:root[data-theme="red"] .step-number {
   background: #FFFFFF;
   color: var(--red-dark);
 }
@@ -1139,6 +1222,216 @@ section {
 
 .project-body .tags {
   margin-bottom: 1.25rem;
+}
+
+/* "Meer details" and "Bekijk website" side by side at the bottom of the card.
+   The button sits above the card's link overlay, like the slider. */
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.25rem;
+  margin-top: auto;
+}
+
+.project-actions .project-link {
+  margin-top: 0;
+}
+
+.project-more {
+  position: relative;
+  z-index: 1;
+  padding: .45rem .9rem;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color .15s, color .15s;
+}
+
+.project-more:hover {
+  border-color: var(--link);
+  color: var(--link);
+}
+
+/* Project details: a native dialog, tinted in the project's own colour (--project).
+   The tint is transparent over the theme's surface, so it follows every theme. */
+.project-dialog {
+  --project-tint: 14%;
+  width: min(34rem, 100% - 2rem);
+  max-height: min(90vh, 46rem);
+  padding: 2rem 1.75rem 1.75rem;
+  overflow: auto;
+  background:
+    linear-gradient(color-mix(in srgb, var(--project) var(--project-tint), transparent),
+      color-mix(in srgb, var(--project) calc(var(--project-tint) / 2), transparent)),
+    var(--surface);
+  border: 1px solid color-mix(in srgb, var(--project) 35%, transparent);
+  border-top: 5px solid var(--project);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .project-dialog,
+:root[data-theme="red"] .project-dialog {
+  --project-tint: 24%;
+}
+
+.project-dialog[open] {
+  animation: dialog-in .2s ease-out;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-dialog[open] {
+    animation: none;
+  }
+}
+
+.project-dialog::backdrop {
+  background: rgb(22 24 29 / .55);
+  backdrop-filter: blur(2px);
+}
+
+.project-dialog h3 {
+  margin: 0 0 .5rem;
+  padding-inline-end: 2.5rem;
+  font-size: 1.4rem;
+}
+
+.project-dialog .project-badge {
+  display: inline-block;
+  margin: 0 0 .7rem;
+  padding: .2rem .7rem;
+  background: var(--badge-bg);
+  border-radius: 6px;
+  color: var(--badge-fg);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+[dir="rtl"] .project-dialog .project-badge {
+  font-size: .82rem;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.project-dialog-lead {
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+}
+
+.project-dialog-close {
+  position: absolute;
+  top: 1rem;
+  inset-inline-end: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.project-dialog-close:hover {
+  border-color: var(--project);
+}
+
+/* Label and value side by side, thin lines in the project colour */
+.project-facts {
+  margin: 0 0 1.5rem;
+  font-size: .95rem;
+}
+
+.project-facts div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: .2rem 1rem;
+  align-items: baseline;
+  padding-block: .6rem;
+  border-top: 1px solid color-mix(in srgb, var(--project) 30%, transparent);
+}
+
+.project-facts div:last-child {
+  border-bottom: 1px solid color-mix(in srgb, var(--project) 30%, transparent);
+}
+
+.project-facts dt {
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.project-facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.project-facts .tags {
+  gap: .35rem;
+}
+
+.project-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.25rem;
+}
+
+.project-dialog-actions .btn {
+  margin: 0;
+}
+
+.project-dialog-cta {
+  color: var(--link);
+  font-weight: 700;
+}
+
+@media (max-width: 420px) {
+  .project-dialog {
+    padding: 1.75rem 1.25rem 1.4rem;
+  }
+
+  .project-facts div {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Case study label: work that has not (yet) gone live */
+.project-body .project-badge {
+  margin-bottom: .7rem;
+  padding: .2rem .7rem;
+  background: var(--badge-bg);
+  border-radius: 6px;
+  color: var(--badge-fg);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+[dir="rtl"] .project-body .project-badge {
+  font-size: .82rem;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 /* Before/after slider: the new site underneath, the old one on top, cut off at
@@ -1873,6 +2166,77 @@ section {
     grid-template-columns: 1.1fr 1fr;
     gap: 4rem;
   }
+}
+
+/* ---------- White theme: the coloured bands turn white ----------
+   Each theme keeps to its own colour: in the white theme Werkwijze and Contact are
+   white with dark text (in the green theme green, in the red theme red). */
+:root[data-theme="light"] .band-green,
+:root[data-theme="light"] .band-red {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Diensten above Werkwijze is white too: a line keeps them apart */
+:root[data-theme="light"] .band-green {
+  border-top: 1px solid var(--border);
+}
+
+:root[data-theme="light"] .band-green h2,
+:root[data-theme="light"] .band-green h3,
+:root[data-theme="light"] .band-red h2 {
+  color: var(--text);
+}
+
+:root[data-theme="light"] .band-green .eyebrow,
+:root[data-theme="light"] .band-red .eyebrow {
+  color: var(--eyebrow);
+}
+
+:root[data-theme="light"] .band-green .section-intro,
+:root[data-theme="light"] .band-red .lead,
+:root[data-theme="light"] .step p,
+:root[data-theme="light"] .contact-note,
+:root[data-theme="light"] .contact-option-label {
+  color: var(--muted);
+}
+
+:root[data-theme="light"] .band-red :focus-visible,
+:root[data-theme="light"] .band-green :focus-visible {
+  outline-color: var(--link);
+}
+
+:root[data-theme="light"] .step,
+:root[data-theme="light"] .contact-option {
+  background: var(--bg-alt);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+:root[data-theme="light"] .contact-option:hover {
+  background: var(--bg-alt);
+  border-color: var(--border-strong);
+}
+
+/* Calling stays the eye-catcher: a red card on the white band */
+:root[data-theme="light"] .contact-option-primary {
+  background: var(--red);
+  border-color: var(--red);
+  color: #FFFFFF;
+}
+
+:root[data-theme="light"] .contact-option-primary:hover {
+  background: var(--red-dark);
+  border-color: var(--red-dark);
+}
+
+:root[data-theme="light"] .contact-option-primary .contact-icon {
+  background: #FFFFFF;
+  color: var(--red);
+}
+
+:root[data-theme="light"] .contact-option-primary .contact-option-label {
+  color: rgba(255, 255, 255, .85);
 }
 
 /* ---------- Footer ---------- */

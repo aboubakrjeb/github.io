@@ -13,9 +13,13 @@ function get_dict() {
     return translations[get_lang()] || translations.nl;
 }
 
+// The toggle steps through the themes in this order: light, green (dark), red
+const THEMES = ['light', 'dark', 'red'];
+
 function toggle_theme() {
     const root = document.documentElement;
-    const new_theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    const current = THEMES.indexOf(root.getAttribute('data-theme'));
+    const new_theme = THEMES[(current + 1) % THEMES.length];
     root.setAttribute('data-theme', new_theme);
     try {
         localStorage.setItem('theme', new_theme);
@@ -107,6 +111,41 @@ function init_budget_slider() {
     update_budget();
 }
 
+// Project details: each "Meer details" button opens the native <dialog> it names.
+// The buttons are hidden in the HTML, so visitors without JavaScript never see a dead control.
+// Esc closes a dialog by itself; the close button, a click on the backdrop and the
+// contact link close it too, and focus goes back to the button that opened it.
+function init_project_dialogs() {
+    document.querySelectorAll('.project-more').forEach((button) => {
+        const dialog = document.getElementById(button.dataset.dialog);
+        if (!dialog || typeof dialog.showModal !== 'function') return;
+        button.hidden = false;
+        button.addEventListener('click', () => {
+            dialog.returnValue = '';
+            dialog.showModal();
+            // Back to the button, unless the visitor chose to go to the contact block
+            dialog.addEventListener('close', () => {
+                if (dialog.returnValue !== 'contact') button.focus();
+            }, { once: true });
+        });
+    });
+
+    document.querySelectorAll('.project-dialog').forEach((dialog) => {
+        const close_btn = dialog.querySelector('.project-dialog-close');
+        if (close_btn) close_btn.addEventListener('click', () => dialog.close());
+        // A click on the backdrop lands on the dialog element itself, outside its box
+        dialog.addEventListener('click', (event) => {
+            if (event.target !== dialog) return;
+            const box = dialog.getBoundingClientRect();
+            const inside = event.clientX >= box.left && event.clientX <= box.right
+                && event.clientY >= box.top && event.clientY <= box.bottom;
+            if (!inside) dialog.close();
+        });
+        const cta = dialog.querySelector('.project-dialog-cta');
+        if (cta) cta.addEventListener('click', () => dialog.close('contact'));
+    });
+}
+
 // Highlight the nav link of the section that crosses the middle of the screen
 function init_active_nav() {
     if (!('IntersectionObserver' in window)) return;
@@ -136,6 +175,7 @@ window.addEventListener('DOMContentLoaded', () => {
     fill_year();
     init_compare_sliders();
     init_budget_slider();
+    init_project_dialogs();
     init_active_nav();
 
     const theme_toggle_btn = document.querySelector('.theme-toggle');

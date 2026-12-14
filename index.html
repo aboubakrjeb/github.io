@@ -97,11 +97,11 @@
     <link rel="preload" as="font" type="font/woff2" href="./fonts/fraunces-black.woff2" crossorigin>
     <link rel="stylesheet" href="./css/style.css">
     <!-- Set the theme before the page paints, so there is no flash of the wrong one.
-         The site always opens light; dark only when the visitor chose it with the toggle. -->
+         The site always opens light; green (dark) or red only when the visitor chose it with the toggle. -->
     <script>
         (function () {
             var theme = 'light';
-            try { if (localStorage.getItem('theme') === 'dark') theme = 'dark'; } catch (e) { }
+            try { var saved = localStorage.getItem('theme'); if (saved === 'dark' || saved === 'red') theme = saved; } catch (e) { }
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
@@ -156,7 +156,8 @@
                     <li><a href="#over" data-i18n="navAbout">Over ons</a></li>
                     <li><a class="nav-cta" href="#contact" data-i18n="navContact">Contact</a></li>
                 </ul>
-                <!-- The phone number is also in the hero, the contact block, the footer and the JSON-LD -->
+                <!-- The phone number is also in the hero, the contact block, the footer and the JSON-LD.
+                     WhatsApp goes to the same number, here and in the contact block. -->
                 <a class="icon-btn nav-phone" href="tel:+31638613518">
                     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -165,6 +166,12 @@
                     </svg>
                     <span class="nav-phone-label"><span class="visually-hidden" data-i18n="phoneLabel">Bel ons</span>
                         <span dir="ltr">06 38 61 35 18</span></span>
+                </a>
+                <a class="icon-btn nav-whatsapp" href="https://wa.me/31638613518" target="_blank" rel="noopener"
+                    aria-label="Stuur ons een WhatsApp-bericht" data-i18n-aria-label="whatsappAria">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">
+                        <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35Zm-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88Zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41Z" />
+                    </svg>
                 </a>
                 <div class="lang-switch">
                     <button class="icon-btn lang-toggle" type="button" id="lang-toggle-btn" aria-expanded="false"
@@ -183,7 +190,7 @@
                         <li><a class="lang-option" href="./en/" hreflang="en" lang="en">English</a></li>
                     </ul>
                 </div>
-                <button class="icon-btn theme-toggle" type="button" aria-label="Wissel tussen licht en donker thema"
+                <button class="icon-btn theme-toggle" type="button" aria-label="Wissel van thema: licht, groen of rood"
                     data-i18n-aria-label="themeToggleAria">
                     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
                         <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
@@ -233,15 +240,19 @@
                         <li data-i18n="heroPoint4">Gevestigd in Rotterdam</li>
                     </ul>
                 </div>
-                <!-- Decorative: the same screenshots appear with a description under Projecten -->
+                <!-- Decorative: Faseero, the main project, on three screens: the home page in both browser
+                     windows and the mobile version on a phone. The home page also appears under Projecten. -->
                 <div class="hero-visual" aria-hidden="true">
                     <div class="browser browser-back">
                         <div class="browser-bar"><span></span><span></span><span></span></div>
-                        <img src="./img/bataafsche-leeuw.webp" alt="" width="1100" height="524" fetchpriority="high">
+                        <img src="./img/faseero.webp" alt="" width="1086" height="688" fetchpriority="high">
                     </div>
                     <div class="browser browser-front">
                         <div class="browser-bar"><span></span><span></span><span></span></div>
                         <img src="./img/faseero.webp" alt="" width="1086" height="688">
+                    </div>
+                    <div class="phone">
+                        <img src="./img/faseero-mobiel.webp" alt="" width="300" height="649">
                     </div>
                 </div>
             </div>
@@ -402,134 +413,214 @@
                 <header class="section-head">
                     <p class="eyebrow" data-i18n="projectsEyebrow">Projecten</p>
                     <h2 data-i18n="projectsTitle">Werk waar we trots op zijn</h2>
-                    <p class="section-intro" data-i18n="projectsIntro">Een selectie van websites die we voor klanten
-                        hebben gebouwd.</p>
+                    <p class="section-intro" data-i18n="projectsIntro">Een selectie van ons werk: websites, webshops, ontwerpen en apps.</p>
                 </header>
                 <div class="projects">
-                    <!-- Featured: before/after slider of the old and the new website.
-                         dir="ltr" keeps "voor" on the left in the Arabic version too. -->
+                    <!-- Featured case study: before/after slider of the current website and our design.
+                         The design is still being discussed with the client, so there is no link.
+                         dir="ltr" keeps "huidig" on the left in the Arabic version too. -->
                     <article class="project-card project-featured">
                         <div class="project-media">
                             <div class="compare" dir="ltr">
-                                <img class="compare-after" src="./img/stichting-aljariah-na.webp"
-                                    alt="De nieuwe website van Stichting Al Jariah" width="1200" height="750"
-                                    loading="lazy" decoding="async" data-i18n-alt="projAljariahAfterAlt">
-                                <img class="compare-before" src="./img/stichting-aljariah-voor.webp"
-                                    alt="De oude website van Stichting Al Jariah" width="1200" height="750"
-                                    loading="lazy" decoding="async" data-i18n-alt="projAljariahBeforeAlt">
-                                <span class="compare-label compare-label-before" data-i18n="compareBefore">Voor</span>
-                                <span class="compare-label compare-label-after" data-i18n="compareAfter">Na</span>
+                                <img class="compare-after" src="./img/stichting-aljariah-na.webp" alt="Ons ontwerp voor de nieuwe website van Stichting Al Jariah"
+                                    width="1200" height="750" loading="lazy" decoding="async" data-i18n-alt="projAljariahAfterAlt">
+                                <img class="compare-before" src="./img/stichting-aljariah-voor.webp" alt="De huidige website van Stichting Al Jariah"
+                                    width="1200" height="750" loading="lazy" decoding="async" data-i18n-alt="projAljariahBeforeAlt">
+                                <span class="compare-label compare-label-before" data-i18n="compareBefore">Huidig</span>
+                                <span class="compare-label compare-label-after" data-i18n="compareAfter">Ontwerp</span>
                                 <input class="compare-range" type="range" min="0" max="100" step="0.1" value="50"
-                                    aria-label="Schuif tussen de oude en de nieuwe website"
-                                    data-i18n-aria-label="compareAria">
-                                <span class="compare-line" aria-hidden="true"><span class="compare-grip"><svg width="18"
-                                            height="18" viewBox="0 0 24 24" fill="none">
+                                    aria-label="Schuif tussen de huidige website en het nieuwe ontwerp" data-i18n-aria-label="compareAria">
+                                <span class="compare-line" aria-hidden="true"><span class="compare-grip"><svg width="18" height="18"
+                                            viewBox="0 0 24 24" fill="none">
                                             <path d="m9 6-6 6 6 6M15 6l6 6-6 6" stroke="currentColor" stroke-width="2.2"
                                                 stroke-linecap="round" stroke-linejoin="round" />
                                         </svg></span></span>
                             </div>
                         </div>
                         <div class="project-body">
+                            <p class="project-badge" data-i18n="projCaseStudy">Case study</p>
                             <h3 data-i18n="projAljariahTitle">Stichting Al Jariah – Goed doel</h3>
-                            <p data-i18n="projAljariahDesc">Nieuw ontwerp voor de website van Stichting Al Jariah, een
-                                ANBI-erkend goed doel dat waterputten, koranscholen en moskeeën bouwt in Gambia en
-                                Ghana. Schuif over de afbeelding om de oude en de nieuwe website te vergelijken.</p>
-                            <ul class="tags" aria-label="Gebruikte technieken" data-i18n-aria-label="tagsAria">
-                                <li>WordPress</li>
-                                <li>Redesign</li>
-                                <li>Responsive design</li>
-                            </ul>
-                            <a class="project-link" href="https://stichtingaljariah.nl/" target="_blank"
-                                rel="noopener"><span data-i18n="btnView">Bekijk website</span> <span
-                                    aria-hidden="true">↗</span><span class="visually-hidden"
-                                    data-i18n="projAljariahHidden"> van Stichting Al Jariah</span></a>
+                            <p data-i18n="projAljariahDesc">Een goed doel verdient een website die net zo hard werkt als de stichting zelf. Schuif over de afbeelding en zie het verschil.</p>
+                            <ul class="tags" aria-label="Gebruikte technieken" data-i18n-aria-label="tagsAria"><li>WordPress</li><li>Redesign</li><li>Responsive design</li></ul>
+                            <div class="project-actions">
+                                <button class="project-more" type="button" data-dialog="dlg-aljariah" hidden><span
+                                        data-i18n="btnDetails">Meer details</span><span class="visually-hidden"
+                                        data-i18n="projAljariahHidden"> van Stichting Al Jariah</span></button>
+                            </div>
                         </div>
                     </article>
 
                     <article class="project-card">
-                        <div class="project-media"><img src="./img/bataafsche-leeuw.webp"
-                                alt="Screenshot van de website van uitgeverij De Bataafsche Leeuw" width="1100"
+                        <div class="project-media"><img src="./img/faseero.webp" alt="Screenshot van de website van Faseero" width="1086"
+                                height="688" loading="lazy" decoding="async" data-i18n-alt="projFaseeroAlt"></div>
+                        <div class="project-body">
+                            <h3 data-i18n="projFaseeroTitle">Faseero – Marokkaanse producten</h3>
+                            <p data-i18n="projFaseeroDesc">Een webshop die het verhaal achter elk product vertelt, van de akker in Marokko tot jouw tafel.</p>
+                            <ul class="tags" aria-label="Gebruikte technieken" data-i18n-aria-label="tagsAria"><li>WordPress</li><li>Gutenberg</li><li>Brevo</li></ul>
+                            <div class="project-actions">
+                                <button class="project-more" type="button" data-dialog="dlg-faseero" hidden><span
+                                        data-i18n="btnDetails">Meer details</span><span class="visually-hidden"
+                                        data-i18n="projFaseeroHidden"> van Faseero</span></button>
+                                <a class="project-link" href="https://www.faseero.nl" target="_blank" rel="noopener"><span
+                                        data-i18n="btnView">Bekijk website</span> <span aria-hidden="true">↗</span><span class="visually-hidden"
+                                        data-i18n="projFaseeroHidden"> van Faseero</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-media"><img src="./img/bataafsche-leeuw.webp" alt="Screenshot van de website van uitgeverij De Bataafsche Leeuw" width="1100"
                                 height="524" loading="lazy" decoding="async" data-i18n-alt="projLeeuwAlt"></div>
                         <div class="project-body">
                             <h3 data-i18n="projLeeuwTitle">De Bataafsche Leeuw – Uitgeverij</h3>
-                            <p data-i18n="projLeeuwDesc">Webshop voor een Nederlandse uitgeverij met een focus op
-                                geschiedenisboeken, naast kunst, literatuur en lesmateriaal voor het voortgezet
-                                onderwijs.</p>
-                            <ul class="tags" aria-label="Gebruikte technieken" data-i18n-aria-label="tagsAria">
-                                <li>WordPress</li>
-                                <li>Elementor</li>
-                                <li>WooCommerce</li>
-                                <li>Mollie</li>
-                            </ul>
-                            <a class="project-link" href="https://bataafscheleeuw.nl" target="_blank"
-                                rel="noopener"><span data-i18n="btnView">Bekijk website</span> <span
-                                    aria-hidden="true">↗</span><span class="visually-hidden"
-                                    data-i18n="projLeeuwHidden"> van De Bataafsche Leeuw</span></a>
+                            <p data-i18n="projLeeuwDesc">Eeuwen geschiedenis in één overzichtelijke webshop, voor een uitgeverij met een verhaal.</p>
+                            <ul class="tags" aria-label="Gebruikte technieken" data-i18n-aria-label="tagsAria"><li>WordPress</li><li>Elementor</li><li>WooCommerce</li><li>Mollie</li></ul>
+                            <div class="project-actions">
+                                <button class="project-more" type="button" data-dialog="dlg-leeuw" hidden><span
+                                        data-i18n="btnDetails">Meer details</span><span class="visually-hidden"
+                                        data-i18n="projLeeuwHidden"> van De Bataafsche Leeuw</span></button>
+                                <a class="project-link" href="https://bataafscheleeuw.nl" target="_blank" rel="noopener"><span
+                                        data-i18n="btnView">Bekijk website</span> <span aria-hidden="true">↗</span><span class="visually-hidden"
+                                        data-i18n="projLeeuwHidden"> van De Bataafsche Leeuw</span></a>
+                            </div>
                         </div>
                     </article>
 
                     <article class="project-card">
-                        <div class="project-media"><img src="./img/witgoedspecialist010.webp"
-                                alt="Screenshot van de website van Witgoedspecialist010" width="1100" height="521"
-                                loading="lazy" decoding="async" data-i18n-alt="projWitgoedAlt"></div>
-                        <div class="project-body">
-                            <h3 data-i18n="projWitgoedTitle">Witgoedspecialist010.nl</h3>
-                            <p data-i18n="projWitgoedDesc">Bedrijfswebsite voor een Rotterdams bedrijf dat witgoed zoals
-                                wasmachines, drogers en kookplaten verkoopt en repareert tegen een eerlijke prijs.</p>
-                            <ul class="tags" aria-label="Gebruikte technieken" data-i18n-aria-label="tagsAria">
-                                <li>WordPress</li>
-                                <li>Elementor</li>
-                                <li>SEO</li>
-                            </ul>
-                            <a class="project-link" href="https://witgoedspecialist010.nl/" target="_blank"
-                                rel="noopener"><span data-i18n="btnView">Bekijk website</span> <span
-                                    aria-hidden="true">↗</span><span class="visually-hidden"
-                                    data-i18n="projWitgoedHidden"> van Witgoedspecialist010</span></a>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-media"><img src="./img/faseero.webp"
-                                alt="Screenshot van de website van Faseero" width="1086" height="688" loading="lazy"
-                                decoding="async" data-i18n-alt="projFaseeroAlt"></div>
-                        <div class="project-body">
-                            <h3 data-i18n="projFaseeroTitle">Faseero – Marokkaanse producten</h3>
-                            <p data-i18n="projFaseeroDesc">Website voor Faseero, dat authentieke Marokkaanse producten
-                                zoals amlou, honing en saffraan rechtstreeks van boeren en ambachtslieden naar Nederland
-                                brengt, met daarnaast reizen naar Marokko en een Msemmen Bar.</p>
-                            <ul class="tags" aria-label="Gebruikte technieken" data-i18n-aria-label="tagsAria">
-                                <li>WordPress</li>
-                                <li>Gutenberg</li>
-                                <li>Brevo</li>
-                            </ul>
-                            <a class="project-link" href="https://www.faseero.nl" target="_blank"
-                                rel="noopener"><span data-i18n="btnView">Bekijk website</span> <span
-                                    aria-hidden="true">↗</span><span class="visually-hidden"
-                                    data-i18n="projFaseeroHidden"> van Faseero</span></a>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-media"><img src="./img/bilal-berkane.webp"
-                                alt="Screenshot van de portfoliowebsite van Bilal Berkane" width="1100" height="519"
-                                loading="lazy" decoding="async" data-i18n-alt="projBilalAlt"></div>
+                        <div class="project-media"><img src="./img/bilal-berkane.webp" alt="Screenshot van de portfoliowebsite van Bilal Berkane" width="1100"
+                                height="519" loading="lazy" decoding="async" data-i18n-alt="projBilalAlt"></div>
                         <div class="project-body">
                             <h3 data-i18n="projBilalTitle">Bilal Berkane – Portfolio</h3>
-                            <p data-i18n="projBilalDesc">Portfoliowebsite voor de Rotterdamse architect in opleiding
-                                Bilal Berkane, met een overzicht van al zijn projecten. Elk project heeft een eigen foto
-                                en beschrijving.</p>
-                            <ul class="tags" aria-label="Gebruikte technieken" data-i18n-aria-label="tagsAria">
-                                <li>WordPress</li>
-                                <li>Elementor</li>
-                                <li>LightBox</li>
-                            </ul>
-                            <a class="project-link" href="https://bilalberkane.nl/" target="_blank"
-                                rel="noopener"><span data-i18n="btnView">Bekijk website</span> <span
-                                    aria-hidden="true">↗</span><span class="visually-hidden"
-                                    data-i18n="projBilalHidden"> van Bilal Berkane</span></a>
+                            <p data-i18n="projBilalDesc">Een portfolio dat de ontwerpen laat spreken: rustig, strak en helemaal gericht op het werk.</p>
+                            <ul class="tags" aria-label="Gebruikte technieken" data-i18n-aria-label="tagsAria"><li>WordPress</li><li>Elementor</li><li>LightBox</li></ul>
+                            <div class="project-actions">
+                                <button class="project-more" type="button" data-dialog="dlg-bilal" hidden><span
+                                        data-i18n="btnDetails">Meer details</span><span class="visually-hidden"
+                                        data-i18n="projBilalHidden"> van Bilal Berkane</span></button>
+                                <a class="project-link" href="https://bilalberkane.nl/" target="_blank" rel="noopener"><span
+                                        data-i18n="btnView">Bekijk website</span> <span aria-hidden="true">↗</span><span class="visually-hidden"
+                                        data-i18n="projBilalHidden"> van Bilal Berkane</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-media"><img src="./img/nur-game.webp" alt="Het speelbord van de puzzelgame Nūr" width="1100"
+                                height="687" loading="lazy" decoding="async" data-i18n-alt="projNurAlt"></div>
+                        <div class="project-body">
+                            <p class="project-badge" data-i18n="projPrototype">Prototype</p>
+                            <h3 data-i18n="projNurTitle">Nūr – Educatieve puzzelgame</h3>
+                            <p data-i18n="projNurDesc">Leren en spelen, verpakt in honderd puzzels. Meer verklappen we nog niet: probeer het zelf.</p>
+                            <ul class="tags" aria-label="Gebruikte technieken" data-i18n-aria-label="tagsAria"><li>JavaScript</li><li>Supabase</li><li>PWA</li></ul>
+                            <div class="project-actions">
+                                <button class="project-more" type="button" data-dialog="dlg-nur" hidden><span
+                                        data-i18n="btnDetails">Meer details</span><span class="visually-hidden"
+                                        data-i18n="projNurHidden"> van Nūr</span></button>
+                                <a class="project-link" href="https://aboubakrjeb.github.io/nur-game/" target="_blank" rel="noopener"><span
+                                        data-i18n="btnDemo">Probeer de demo</span> <span aria-hidden="true">↗</span><span class="visually-hidden"
+                                        data-i18n="projNurHidden"> van Nūr</span></a>
+                            </div>
                         </div>
                     </article>
                 </div>
+
+                <!-- Project details: one native <dialog> per project, opened by "Meer details" (app.js).
+                     --project is the project's own colour; the dialog shows a transparent tint of it. -->
+                <dialog class="project-dialog" id="dlg-aljariah" style="--project: #8FB339" aria-labelledby="dlg-aljariah-title">
+                    <button class="project-dialog-close" type="button" aria-label="Sluiten"
+                        data-i18n-aria-label="dialogClose"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+                    <p class="project-badge" data-i18n="projCaseStudy">Case study</p>
+                    <h3 id="dlg-aljariah-title" data-i18n="projAljariahTitle">Stichting Al Jariah – Goed doel</h3>
+                    <p class="project-dialog-lead" data-i18n="projAljariahDesc">Een goed doel verdient een website die net zo hard werkt als de stichting zelf. Schuif over de afbeelding en zie het verschil.</p>
+                    <dl class="project-facts">
+                        <div><dt data-i18n="factType">Type</dt><dd data-i18n="projAljariahType">Redesign</dd></div>
+                        <div><dt data-i18n="factAudience">Doelgroep</dt><dd data-i18n="projAljariahAudience">Donateurs en vrijwilligers</dd></div>
+                        <div><dt data-i18n="factTech">Techniek</dt><dd>
+                                <ul class="tags" aria-label="Gebruikte technieken" data-i18n-aria-label="tagsAria"><li>WordPress</li><li>Redesign</li><li>Responsive design</li></ul>
+                            </dd></div>
+                        <div><dt data-i18n="factStatus">Status</dt><dd data-i18n="projAljariahStatus">Ontwerp in overleg, nog niet live</dd></div>
+                    </dl>
+                    <div class="project-dialog-actions">
+                        <a class="project-dialog-cta" href="#contact" data-i18n="dialogCta">Ook zoiets laten maken? Neem contact op</a>
+                    </div>
+                </dialog>
+                <dialog class="project-dialog" id="dlg-faseero" style="--project: #B98A3E" aria-labelledby="dlg-faseero-title">
+                    <button class="project-dialog-close" type="button" aria-label="Sluiten"
+                        data-i18n-aria-label="dialogClose"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+                    <h3 id="dlg-faseero-title" data-i18n="projFaseeroTitle">Faseero – Marokkaanse producten</h3>
+                    <p class="project-dialog-lead" data-i18n="projFaseeroDesc">Een webshop die het verhaal achter elk product vertelt, van de akker in Marokko tot jouw tafel.</p>
+                    <dl class="project-facts">
+                        <div><dt data-i18n="factType">Type</dt><dd data-i18n="projFaseeroType">Website met webshop</dd></div>
+                        <div><dt data-i18n="factAudience">Doelgroep</dt><dd data-i18n="projFaseeroAudience">Liefhebbers van Marokkaanse producten</dd></div>
+                        <div><dt data-i18n="factTech">Techniek</dt><dd>
+                                <ul class="tags" aria-label="Gebruikte technieken" data-i18n-aria-label="tagsAria"><li>WordPress</li><li>Gutenberg</li><li>Brevo</li></ul>
+                            </dd></div>
+                        <div><dt data-i18n="factStatus">Status</dt><dd data-i18n="projFaseeroStatus">Live</dd></div>
+                    </dl>
+                    <div class="project-dialog-actions">
+                        <a class="btn btn-primary btn-sm" href="https://www.faseero.nl" target="_blank" rel="noopener"><span
+                                data-i18n="btnView">Bekijk website</span> <span aria-hidden="true">↗</span></a>
+                        <a class="project-dialog-cta" href="#contact" data-i18n="dialogCta">Ook zoiets laten maken? Neem contact op</a>
+                    </div>
+                </dialog>
+                <dialog class="project-dialog" id="dlg-leeuw" style="--project: #5C7C8C" aria-labelledby="dlg-leeuw-title">
+                    <button class="project-dialog-close" type="button" aria-label="Sluiten"
+                        data-i18n-aria-label="dialogClose"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+                    <h3 id="dlg-leeuw-title" data-i18n="projLeeuwTitle">De Bataafsche Leeuw – Uitgeverij</h3>
+                    <p class="project-dialog-lead" data-i18n="projLeeuwDesc">Eeuwen geschiedenis in één overzichtelijke webshop, voor een uitgeverij met een verhaal.</p>
+                    <dl class="project-facts">
+                        <div><dt data-i18n="factType">Type</dt><dd data-i18n="projLeeuwType">Webshop</dd></div>
+                        <div><dt data-i18n="factAudience">Doelgroep</dt><dd data-i18n="projLeeuwAudience">Lezers, docenten en scholen</dd></div>
+                        <div><dt data-i18n="factTech">Techniek</dt><dd>
+                                <ul class="tags" aria-label="Gebruikte technieken" data-i18n-aria-label="tagsAria"><li>WordPress</li><li>Elementor</li><li>WooCommerce</li><li>Mollie</li></ul>
+                            </dd></div>
+                        <div><dt data-i18n="factStatus">Status</dt><dd data-i18n="projLeeuwStatus">Live</dd></div>
+                    </dl>
+                    <div class="project-dialog-actions">
+                        <a class="btn btn-primary btn-sm" href="https://bataafscheleeuw.nl" target="_blank" rel="noopener"><span
+                                data-i18n="btnView">Bekijk website</span> <span aria-hidden="true">↗</span></a>
+                        <a class="project-dialog-cta" href="#contact" data-i18n="dialogCta">Ook zoiets laten maken? Neem contact op</a>
+                    </div>
+                </dialog>
+                <dialog class="project-dialog" id="dlg-bilal" style="--project: #8A6E4B" aria-labelledby="dlg-bilal-title">
+                    <button class="project-dialog-close" type="button" aria-label="Sluiten"
+                        data-i18n-aria-label="dialogClose"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+                    <h3 id="dlg-bilal-title" data-i18n="projBilalTitle">Bilal Berkane – Portfolio</h3>
+                    <p class="project-dialog-lead" data-i18n="projBilalDesc">Een portfolio dat de ontwerpen laat spreken: rustig, strak en helemaal gericht op het werk.</p>
+                    <dl class="project-facts">
+                        <div><dt data-i18n="factType">Type</dt><dd data-i18n="projBilalType">Portfoliowebsite</dd></div>
+                        <div><dt data-i18n="factAudience">Doelgroep</dt><dd data-i18n="projBilalAudience">Opdrachtgevers en bureaus</dd></div>
+                        <div><dt data-i18n="factTech">Techniek</dt><dd>
+                                <ul class="tags" aria-label="Gebruikte technieken" data-i18n-aria-label="tagsAria"><li>WordPress</li><li>Elementor</li><li>LightBox</li></ul>
+                            </dd></div>
+                        <div><dt data-i18n="factStatus">Status</dt><dd data-i18n="projBilalStatus">Live</dd></div>
+                    </dl>
+                    <div class="project-dialog-actions">
+                        <a class="btn btn-primary btn-sm" href="https://bilalberkane.nl/" target="_blank" rel="noopener"><span
+                                data-i18n="btnView">Bekijk website</span> <span aria-hidden="true">↗</span></a>
+                        <a class="project-dialog-cta" href="#contact" data-i18n="dialogCta">Ook zoiets laten maken? Neem contact op</a>
+                    </div>
+                </dialog>
+                <dialog class="project-dialog" id="dlg-nur" style="--project: #3A4A8C" aria-labelledby="dlg-nur-title">
+                    <button class="project-dialog-close" type="button" aria-label="Sluiten"
+                        data-i18n-aria-label="dialogClose"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+                    <p class="project-badge" data-i18n="projPrototype">Prototype</p>
+                    <h3 id="dlg-nur-title" data-i18n="projNurTitle">Nūr – Educatieve puzzelgame</h3>
+                    <p class="project-dialog-lead" data-i18n="projNurDesc">Leren en spelen, verpakt in honderd puzzels. Meer verklappen we nog niet: probeer het zelf.</p>
+                    <dl class="project-facts">
+                        <div><dt data-i18n="factType">Type</dt><dd data-i18n="projNurType">Educatieve web-app</dd></div>
+                        <div><dt data-i18n="factAudience">Doelgroep</dt><dd data-i18n="projNurAudience">Kinderen, jongeren en gezinnen</dd></div>
+                        <div><dt data-i18n="factTech">Techniek</dt><dd>
+                                <ul class="tags" aria-label="Gebruikte technieken" data-i18n-aria-label="tagsAria"><li>JavaScript</li><li>Supabase</li><li>PWA</li></ul>
+                            </dd></div>
+                        <div><dt data-i18n="factStatus">Status</dt><dd data-i18n="projNurStatus">Prototype (demo)</dd></div>
+                    </dl>
+                    <div class="project-dialog-actions">
+                        <a class="btn btn-primary btn-sm" href="https://aboubakrjeb.github.io/nur-game/" target="_blank" rel="noopener"><span
+                                data-i18n="btnDemo">Probeer de demo</span> <span aria-hidden="true">↗</span></a>
+                        <a class="project-dialog-cta" href="#contact" data-i18n="dialogCta">Ook zoiets laten maken? Neem contact op</a>
+                    </div>
+                </dialog>
             </div>
         </section>
 
@@ -755,7 +846,7 @@
                 <div class="contact-text">
                     <p class="eyebrow" data-i18n="contactEyebrow">Contact</p>
                     <h2 data-i18n="contactTitle">Benieuwd wat we voor je kunnen betekenen?</h2>
-                    <p class="lead" data-i18n="contactLead">Bel of mail ons over je plannen. We reageren binnen één
+                    <p class="lead" data-i18n="contactLead">Bel, app of mail ons over je plannen. We reageren binnen één
                         werkdag met eerlijk advies en een vrijblijvende offerte.</p>
                     <p class="contact-note" data-i18n="contactNote">Rotterdam · op locatie, op afstand of hybride</p>
                 </div>
@@ -770,6 +861,18 @@
                                 </svg></span>
                             <span class="contact-option-text">
                                 <span class="contact-option-label" data-i18n="phoneLabel">Bel ons</span>
+                                <span class="contact-option-value" dir="ltr">06 38 61 35 18</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="contact-option" href="https://wa.me/31638613518" target="_blank" rel="noopener">
+                            <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19"
+                                    height="19" fill="currentColor">
+                                    <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35Zm-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88Zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41Z" />
+                                </svg></span>
+                            <span class="contact-option-text">
+                                <span class="contact-option-label" data-i18n="whatsappLabel">WhatsApp ons</span>
                                 <span class="contact-option-value" dir="ltr">06 38 61 35 18</span>
                             </span>
                         </a>
